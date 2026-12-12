@@ -3,6 +3,7 @@
 #include<stdlib.h>
 #include<stdio.h>
 
+
 typedef int tp_item;
 
 typedef struct tp_no {
@@ -17,11 +18,13 @@ tp_arvore inicializa_arvore(){
     return NULL;
 }
 
+
 int arvore_vazia(tp_arvore raiz){
     if(raiz==NULL) return 1;
 
     else return 0;
 }
+
 
 tp_no *aloca_no(){ //aloca e retorna o endereço
     tp_no *no;
@@ -29,6 +32,7 @@ tp_no *aloca_no(){ //aloca e retorna o endereço
 
     return no;
 }
+
 
 int insere_no(tp_arvore *raiz, tp_item e){ 
     tp_no *pai=NULL, *novo, *p=*raiz;  //*p=ponteiro auxiliar
@@ -56,13 +60,15 @@ int insere_no(tp_arvore *raiz, tp_item e){
     return 1;
 }
 
+/* "*p" declara "p" como uma variavel que aponta para "tp_no". Ou seja, p é uma variavel que guarda o endereço de um nó */
 void pre_ordem(tp_no *p){ //imprime os elementos em pre-ordem
     if(p!=NULL){ 
-        printf("%d ",p->info);
-        pre_ordem(p->esq);
-        pre_ordem(p->dir);
+        printf("%d ",p->info); /* "p->info" significa "vá até o endereço guardado em p e pegue o valor guardado no campo "info". */
+        pre_ordem(p->esq); /* Aqui a função faz uma recursividade, se chamando e agora o valor que p leva é o endereço da raiz da subarvore a esquerda da raiz anterior. "p->esq" significa "vá até o endereço guardado em p e pegue o valor guardado no campo "esq". */
+        pre_ordem(p->dir); /* "p->dir" significa "vá até o endereço guardado em p e pegue o valor guardado no campo "dir". */
     }
 }
+
 
 void em_ordem (tp_no *p){  //imprime os elementos em ordem
     if (p != NULL) {
@@ -72,6 +78,7 @@ void em_ordem (tp_no *p){  //imprime os elementos em ordem
     }
 }
 
+
 void pos_ordem (tp_no *p){ //imprime os elementos em pós-ordem 
     if (p != NULL) {
         pos_ordem (p->esq);
@@ -79,6 +86,7 @@ void pos_ordem (tp_no *p){ //imprime os elementos em pós-ordem
         printf("%d ",p->info);
     }
 }
+
 
 tp_no* busca_no (tp_no *p, tp_item e){
     while (p != NULL){ 
@@ -92,6 +100,7 @@ tp_no* busca_no (tp_no *p, tp_item e){
     };
     return (NULL); 
 }
+
 
 tp_arvore busca_no_rec (tp_arvore p, tp_item e){
     if (p != NULL) { 
@@ -107,6 +116,7 @@ tp_arvore busca_no_rec (tp_arvore p, tp_item e){
         return (NULL); 
 }
 
+
 int altura_arvore(tp_arvore raiz){
     if(raiz == NULL) return 0;
     int alt_esq = altura_arvore(raiz->esq);
@@ -119,6 +129,7 @@ int altura_arvore(tp_arvore raiz){
     }
 }
 
+
 int qtde_nos(tp_arvore raiz){
     if(raiz == NULL) return 0;
     int tot_esq = qtde_nos(raiz->esq);
@@ -126,6 +137,7 @@ int qtde_nos(tp_arvore raiz){
 
     return (tot_esq + tot_dir + 1);
 }
+
 
 int remove_no (tp_arvore *raiz, tp_item e ){
     tp_no  *p=*raiz,   *ant=NULL,   *sub,   *pai,   *filho;
@@ -181,6 +193,7 @@ int remove_no (tp_arvore *raiz, tp_item e ){
     return 1;
 }
 
+
 void destroi_no(tp_no *no){
    if(no==NULL) return;
 
@@ -194,6 +207,7 @@ void destroi_no(tp_no *no){
    return;
 }
 
+
 void destroi_arvore(tp_arvore *raiz){
    if(*raiz==NULL) return;
 
@@ -203,20 +217,24 @@ void destroi_arvore(tp_arvore *raiz){
    *raiz=NULL;
 }
 
+
 /***** Breadth-First Search (BFS) *****/ //->Também chamado de busca em largura. Ele visita a árvore nível por nível, da esquerda para a direita
 typedef struct tp_fila {
     tp_no *no;
     struct tp_fila *prox;
 } tp_fila;
 
+
 tp_fila * inicia_fila() {
     return NULL;
 }
+
 
 int fila_vazia(tp_fila **fila) {
     if(*fila == NULL) return 1;
     return 0;
 }
+
 
 tp_fila * aloca_fila(tp_no *no) {
     tp_fila *no_fila = (tp_fila*) malloc(sizeof(tp_fila));
@@ -226,6 +244,7 @@ tp_fila * aloca_fila(tp_no *no) {
 
     return no_fila;
 }
+
 
 int insere_fila(tp_fila **fila, tp_no *no) {
     tp_fila *no_fila = aloca_fila(no), *atu = *fila;
@@ -244,6 +263,7 @@ int insere_fila(tp_fila **fila, tp_no *no) {
     return 1;
 }
 
+
 tp_no * remove_fila(tp_fila **fila) {
     tp_fila *atu = *fila;
     *fila = atu->prox;
@@ -254,6 +274,7 @@ tp_no * remove_fila(tp_fila **fila) {
 
     return no;
 }
+
 
 void imprime_fila(tp_fila **fila) {
     tp_fila *atu = *fila;
@@ -266,6 +287,7 @@ void imprime_fila(tp_fila **fila) {
     printf("\n");
 }
 
+
 void destroi_fila(tp_fila **fila) {
     tp_fila *atu = *fila;
 
@@ -277,6 +299,7 @@ void destroi_fila(tp_fila **fila) {
 
     *fila = NULL;
 }
+
 
 void imprime_BFS(tp_arvore *raiz) {
     if(!arvore_vazia(*raiz)) {
