@@ -15,8 +15,10 @@ void inicializaPilha(tp_pilha *p){
     p->topo = -1;
 }
 
-int  pilhaVazia(tp_pilha *p){
-    if (p->topo == -1) return 1;
+int pilhaVazia(tp_pilha *p){
+    if (p->topo == -1){ 
+        return 1;
+    }
     return 0;
 }
 
@@ -28,22 +30,28 @@ int pilhaCheia(tp_pilha *p){
     }
 }
 
-int push(tp_pilha *p, tp_item e){ //No push o segundo parametro em uma remoção(push) NUNCA leva &.
-    if (pilhaCheia(p)==1) return 0;
+int push(tp_pilha *p, tp_item e){ //No push o segundo parametro em uma inserção(push) NUNCA leva &.
+    if (pilhaCheia(p)==1){
+        return 0;   
+    }
     p->topo++;
     p->item[p->topo]=e;
     return 1;
 }
 
-int pop(tp_pilha *p, tp_item *e){ //No pop o segundo parametro em uma adição(pop) SEMPRE leva &.
-    if (pilhaVazia(p)) return 0;
+int pop(tp_pilha *p, tp_item *e){ //No pop o segundo parametro em uma remoção(pop) SEMPRE leva &.
+    if (pilhaVazia(p)){
+        return 0;
+    }
     *e=p->item[p->topo];
     p->topo--;
     return 1;
 }
 
 int top(tp_pilha *p, tp_item *e){
-    if(pilhaVazia(p)) return 0;
+    if(pilhaVazia(p)){
+        return 0;
+    }
     *e=p->item[p->topo];
     return 1;
 }

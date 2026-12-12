@@ -24,7 +24,9 @@ int filaVazia (tp_fila *f){
 }
 
 int proximo(int pos){
-    if(pos == MAX-1) return 0;
+    if(pos == MAX-1){
+        return 0;
+    }
     return ++pos;
 }
 
